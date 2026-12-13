@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Reciprocal Fourier Extremal Constant at A = 4 (C_97a >= 10^10 / 11750175505)"
+  description: >-
+    Formalization in Lean 4.36.0 proving the pointwise Carneiro-Milinovich-
+    Soundararajan dual Fourier inequality G(0) - 4 * int_{|t|>1} max(Re(F G(t)),
+    0) dt <= (11750175505 / 10^10) * int |G(x)| dx for all even continuous
+    integrable functions G on R with integrable positive Fourier tail on
+    {|t| > 1}; the formalized inequality implies C^+(4) <= 11750175505 / 10^10
+    and C_97a = 1 / C^+(4) >= 10^10 / 11750175505 > 0.851051117980.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.NT"
+    - "math.FA"
+  msc2020:
+    - "42A38"
+    - "11N05"
+    - "41A15"
+
+sources:
+  - title: "Optimization Problems: Constant 97a (Reciprocal Fourier Extremal Constant at A = 4)"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/97a.md"
+    relationship: "background"
+    note: "Tracks upper and lower bounds for C_97a, including [BR2026] >= 0.8443806467 and [Abd2026b] approx. 0.8510511166*."
+  - title: "Fourier optimization and prime gaps"
+    authors:
+      - "Emanuel Carneiro"
+      - "Micah B. Milinovich"
+      - "Kannan Soundararajan"
+    id: "doi:10.4171/cmh/467"
+    type: "paper"
+    location: "Comment. Math. Helv. 94 (2019), 533-568"
+    relationship: "adapts"
+    note: "Introduced the extremal Fourier constant C^+(A) and proved C_97a >= 463/600."
+    author_endorsement: "not-contacted"
+  - title: "Rational Fourier certificates for prime gaps, explicit intervals, and arithmetic progressions"
+    authors:
+      - "R. Blanquer Robles"
+    id: "doi:10.5281/zenodo.24429650"
+    type: "paper"
+    location: "Preprint v2 (2026)"
+    relationship: "adapts"
+    note: "Dual rational step-function certificate giving C_97a >= 1 / 1.18430 > 0.8443806467."
+    author_endorsement: "not-contacted"
+  - title: "An eightfold spline bound for primes in short intervals under the Riemann hypothesis"
+    authors:
+      - "F. Malko"
+    id: "doi:10.5281/zenodo.24545692"
+    type: "paper"
+    location: "Preprint (2026)"
+    relationship: "background"
+    note: "Upper bound C_97a < 0.851051124384193*."
+    author_endorsement: "not-contacted"
+  - title: "A dual certificate with sine tails for the reciprocal Fourier extremal constant at A = 4"
+    authors:
+      - "Malek Abdulla"
+    type: "other"
+    location: "https://github.com/SlatPat/c97-dual-certificate"
+    relationship: "adapts"
+    note: "Prior starred candidate lower bound [Abd2026b] >= 25000000000/29375438809 approx. 0.8510511166* and candidate upper bound [Abd2026c] < 0.85105111965443898551934756*."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical optimization constructed the piecewise-linear hat
+        spline and sine-tail dual witness outside Lean; separately,
+        AI-assisted Lean 4.36.0 formalization and tactic synthesis built the
+        duality lemma, Machin pi and sine-integral enclosures, dyadic FFT
+        stripe verifiers, and low/high-frequency cell certificates.
+
+status:
+  scope: >-
+    Unconditionally proves ErdosC97a.cms_c97a_dual_bound in Lean 4.36.0 with
+    Mathlib v4.36.0: G(0) - 4 * int_{|t|>1} max(Re(F G(t)), 0) dt <=
+    (11750175505 / 10^10) * int |G(x)| dx for all even continuous L^1 functions
+    G : R -> R with integrable positive Fourier tail on {|t| > 1}.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ErdosC97a.cms_c97a_dual_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The Lean theorem proves the numerator inequality for finite positive
+    Fourier tail. An infinite positive tail gives extended-real objective
+    minus infinity and cannot raise the supremum. Passage to the supremum
+    and reciprocal C_97a = 1 / C^+(4) >= 10^10 / 11750175505 > 0.851051117980
+    is an informal corollary rather than part of the Lean theorem statement.
+
+alignment:
+  namespace: "ErdosC97a"
+  statements:
+    - source: "Extremal Fourier dual bound C^+(4) <= 11750175505 / 10^10 (C_97a >= 10000000000/11750175505)"
+      lean: "ErdosC97a.cms_c97a_dual_bound"
+      module: "Solution"
+      status: "proved"
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.

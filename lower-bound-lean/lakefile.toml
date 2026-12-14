@@ -1,6 +1,6 @@
 name = "C97aFourierExtremal"
 version = "0.1.0"
-defaultTargets = ["Challenge", "C97a", "Solution", "AxiomAudit"]
+defaultTargets = ["Challenge", "Solution", "AxiomAudit"]
 
 [[require]]
 name = "mathlib"

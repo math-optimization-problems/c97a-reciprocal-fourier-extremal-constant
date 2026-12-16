@@ -40,7 +40,7 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/97a.md"
     relationship: "background"
-    note: "Tracks upper and lower bounds for C_97a, including unstarred [BR2026] >= 0.8443806467, [Abd2026b] approx. 0.8510511166336*, this entry [Du2026-97a] > 0.851051117980*, the tighter subsequent candidate [NW2026-97a] >= 10^13/11750175504191 approx. 0.85105111803932*, and [Abd2026c] < 0.85105111965443898551934756*."
+    note: "Problem registry defining C_97a = 1 / C^+(4) and indexing upper and lower bounds (see README.md for the comparison table)."
   - title: "Fourier optimization and prime gaps"
     authors:
       - "Emanuel Carneiro"
@@ -78,14 +78,12 @@ sources:
     location: "https://github.com/SlatPat/c97-dual-certificate/tree/d28b21cd4168ac0b93635d06c8d1ac813217e110/dual-tail"
     relationship: "adapts"
     note: >-
-      Prior candidate lower bound [Abd2026b] >= 25000000000/29375438809 approx.
-      0.8510511166336*. The first 12 of the 14 sine-tail jump locations in
-      C97a/CertData.lean match Abdulla's dual-tail certificate rounded to 12
-      decimal places, extended with 2 additional jump locations, re-optimized
-      amplitudes, splice T = 24, and new Lean-checkable spline and interval
-      data (improving the lower bound by approx. 1.347e-9).
+      Reuses the first 12 of the 14 sine-tail jump locations from Abdulla's
+      dual-tail certificate [Abd2026b] (rounded to 12 decimal places), extended
+      here with 2 additional jump locations, re-optimized amplitudes, splice
+      T = 24, and newly generated Lean-checkable spline and interval data.
     author_endorsement: "not-contacted"
-  - title: "A dual certificate with sine tails for the reciprocal Fourier extremal constant at A = 4 (primal)"
+  - title: "An explicit test function for the Fourier extremal constant at A = 4"
     authors:
       - "Malek Abdulla"
     id: "https://github.com/SlatPat/c97-dual-certificate/tree/d28b21cd4168ac0b93635d06c8d1ac813217e110/primal"
@@ -118,12 +116,12 @@ automation:
 
 status:
   scope: >-
-    Proves ErdosC97a.cms_c97a_dual_bound in Lean 4.36.0 with Mathlib v4.36.0
-    using only [propext, Classical.choice, Quot.sound], with no sorry in
-    Solution.lean or its imports (Challenge.lean retains the Comparator
-    placeholder sorry): G(0) - 4 * int_{|t|>1} max(Re(F G(t)), 0) dt <=
-    (11750175505 / 10^10) * int |G(x)| dx for all even continuous L^1 functions
-    G : R -> R with integrable positive Fourier tail on {|t| > 1}.
+    Proves ErdosC97a.cms_c97a_dual_bound in Solution.lean (with no sorry in
+    Solution.lean or its imports; Challenge.lean retains the Comparator
+    placeholder sorry) using only standard axioms [propext, Classical.choice,
+    Quot.sound]. The certificate certifies |hTotal(x)| <= 11750175505 / 10^10
+    on [0, 10] away from the 14 jump locations, on [10, 64], and on |x| >= 64,
+    giving the almost-everywhere bound by symmetry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -161,5 +159,5 @@ alignment:
 review:
   status: "unreviewed"
   notes: >-
-    Mechanically checked in Lean 4.36.0 under standard axioms [propext,
-    Classical.choice, Quot.sound]; not independently reviewed.
+    Built and checked in Lean 4.36.0 under standard axioms [propext,
+    Classical.choice, Quot.sound].

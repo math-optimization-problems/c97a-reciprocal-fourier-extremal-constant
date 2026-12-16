@@ -1,6 +1,7 @@
 module
 
 public import C97a.NgSiTables
+import C97a.StripesHi
 
 
 @[expose] public section

@@ -3,6 +3,7 @@ module
 public import C97a.CertData
 public import C97a.StripeFFT
 public import C97a.StripeTables
+import C97a.StripesHi1
 
 
 @[expose] public section

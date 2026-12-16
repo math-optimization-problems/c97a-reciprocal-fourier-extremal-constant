@@ -2,6 +2,7 @@ module
 
 public import C97a.StripesHi
 public import C97a.NgSiTables
+import C97a.StripesLo
 
 
 @[expose] public section

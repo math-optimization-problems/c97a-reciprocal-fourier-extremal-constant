@@ -40,7 +40,7 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/97a.md"
     relationship: "background"
-    note: "Tracks upper and lower bounds for C_97a, including [BR2026] >= 0.8443806467, [Abd2026b] approx. 0.8510511166336*, and [Abd2026c] < 0.85105111965443898551934756*."
+    note: "Tracks upper and lower bounds for C_97a, including unstarred [BR2026] >= 0.8443806467, [Abd2026b] approx. 0.8510511166336*, this entry [Du2026-97a] > 0.851051117980*, the tighter subsequent candidate [NW2026-97a] >= 10^13/11750175504191 approx. 0.85105111803932*, and [Abd2026c] < 0.85105111965443898551934756*."
   - title: "Fourier optimization and prime gaps"
     authors:
       - "Emanuel Carneiro"
@@ -93,6 +93,15 @@ sources:
     location: "https://github.com/SlatPat/c97-dual-certificate/tree/d28b21cd4168ac0b93635d06c8d1ac813217e110/primal"
     relationship: "background"
     note: "Candidate upper bound [Abd2026c] < 0.85105111965443898551934756*."
+    author_endorsement: "not-contacted"
+  - title: "A refined dual witness for the reciprocal Fourier extremal constant at A = 4"
+    authors:
+      - "Devin Wright"
+    id: "https://github.com/d3lefts/d3lefts/tree/40bbd7bd5af0a665dfadb5185a05844102b3481b/research/reciprocal-fourier/2026-12-15"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/tree/40bbd7bd5af0a665dfadb5185a05844102b3481b/research/reciprocal-fourier/2026-12-15"
+    relationship: "background"
+    note: "Tighter subsequent unrefereed candidate lower bound [NW2026-97a] >= 10^13 / 11750175504191 (approx. 0.85105111803932*), refining this formalization's dual witness (15 December 2026)."
     author_endorsement: "not-contacted"
 
 related_formalizations: []

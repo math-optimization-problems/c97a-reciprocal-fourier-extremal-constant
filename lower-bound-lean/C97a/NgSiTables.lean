@@ -1,6 +1,7 @@
 module
 
 public import C97a.CellCore
+import C97a.SiMarchData0
 
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
 public import C97a.CellCore
+import C97a.NgSiTables
 
 
 @[expose] public section

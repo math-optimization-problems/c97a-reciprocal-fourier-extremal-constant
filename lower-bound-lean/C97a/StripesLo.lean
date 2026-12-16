@@ -26,6 +26,7 @@ public import C97a.StripesLo22
 public import C97a.StripesLo23
 public import C97a.StripesLo24
 public import C97a.StripesLo25
+import C97a.SiMarchData2
 
 
 @[expose] public section

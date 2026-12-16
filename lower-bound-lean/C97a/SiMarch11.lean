@@ -1,6 +1,7 @@
 module
 
 public import C97a.SiMarchCore
+import C97a.CertHi
 
 
 @[expose] public section

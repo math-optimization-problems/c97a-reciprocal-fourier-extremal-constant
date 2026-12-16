@@ -4,6 +4,7 @@ public import C97a.StripesHi0
 public import C97a.StripesHi1
 public import C97a.StripesHi2
 public import C97a.StripesHi3
+import C97a.SiMarchDefs
 
 
 @[expose] public section

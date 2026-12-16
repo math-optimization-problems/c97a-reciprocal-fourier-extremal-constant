@@ -2,6 +2,7 @@ module
 
 public import C97a.StripeTables
 public import C97a.StripeFast
+import C97a.StripesLo14
 
 
 @[expose] public section

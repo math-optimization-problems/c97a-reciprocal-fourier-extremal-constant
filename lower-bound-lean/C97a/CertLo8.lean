@@ -1,6 +1,7 @@
 module
 
 public import C97a.CertLoCore
+import C97a.CertLo6
 
 @[expose] public section
 

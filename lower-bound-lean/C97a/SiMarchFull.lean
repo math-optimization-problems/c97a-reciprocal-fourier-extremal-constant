@@ -1,6 +1,7 @@
 module
 
 public import C97a.SiMarchStep
+import C97a.CertHi2
 
 
 @[expose] public section

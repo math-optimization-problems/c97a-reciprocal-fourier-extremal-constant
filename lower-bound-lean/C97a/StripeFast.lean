@@ -1,6 +1,7 @@
 module
 
 public import C97a.StripeFFT
+import C97a.TailBoundA
 
 
 @[expose] public section

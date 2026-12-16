@@ -1,6 +1,7 @@
 module
 
 public import C97a.SiMarchCore
+import C97a.SiMarch6
 
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
 public import C97a.CertHiCore
+import C97a.CertHi1
 
 @[expose] public section
 
